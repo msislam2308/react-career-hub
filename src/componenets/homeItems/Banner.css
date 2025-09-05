@@ -1,0 +1,203 @@
+/* ===== Desktop (default) ===== */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 200px;
+}
+
+.nav-title {
+    color: #181818;
+    font-size: 45px;
+    font-weight: 800;
+}
+
+.span-style {
+    color: orange;
+}
+
+nav>ul {
+    display: flex;
+    align-items: center;
+}
+
+nav li {
+    margin-right: 50px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #474747;
+}
+
+.btcolor {
+    border-radius: 5px;
+    background: #FD6E0A;
+    border: 0;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 15px 35px;
+    cursor: pointer;
+}
+
+.header {
+    background-color: #fff8f3;
+    background-image: url(image/header_bg.png);
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    margin-top: 50px;
+    padding: 0;
+    overflow: hidden;
+    /* keep abs images from spilling */
+}
+
+.banner {
+    padding: 30px 30px 0 150px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    gap: 24px;
+    flex-wrap: wrap;
+    /* ✅ allow wrapping on small widths */
+}
+
+/* Keep text readable and prevent shrinking too small */
+.banner-content {
+    max-width: 500px;
+    flex: 1 1 320px;
+    min-width: 260px;
+}
+
+.banner-greeting {
+    font-size: 45px;
+    color: #474747;
+    margin-bottom: 0;
+}
+
+.banner-title {
+    font-size: 50px;
+    font-weight: 700;
+    margin: 5px 0 20px;
+}
+
+.banner-description {
+    color: #000;
+    margin: 0 0 10px;
+    line-height: 1.6;
+}
+
+/* ===== Images ===== */
+/* Decorative background-ish image */
+.banner .banner-img {
+    position: absolute;
+    left: 0;
+    top: -50px;
+    width: 90px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Main profile image — never distort */
+.banner .profile-pic {
+    display: block;
+    flex: 0 1 480px;
+    /* let it shrink but keep ratio */
+    width: 100%;
+    max-width: 500px;
+    /* your desktop size cap */
+    height: auto;
+    /* ✅ preserves aspect ratio */
+    object-fit: contain;
+    /* safe if a height is ever set */
+    position: relative;
+    z-index: 1;
+    /* above the decorative image */
+}
+
+/* ===== Tablet (≤1024px) ===== */
+@media (max-width: 1024px) {
+    nav {
+        margin: 0 50px;
+    }
+
+    .banner {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .banner-title {
+        font-size: 36px;
+    }
+
+    .banner-greeting {
+        font-size: 28px;
+    }
+
+    .banner .banner-img {
+        left: 10px;
+        top: -1px;
+        width: 80px;
+    }
+
+    .banner .profile-pic {
+        max-width: 380px;
+    }
+}
+
+/* ===== Mobile (≤600px) ===== */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        margin: 0 20px;
+    }
+
+    nav>ul {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    nav li {
+        margin-right: 0;
+    }
+
+    .nav-title {
+        font-size: 32px;
+    }
+
+    .banner {
+        padding: 16px;
+        text-align: center;
+    }
+
+    .banner-title {
+        font-size: 28px;
+    }
+
+    .banner-greeting {
+        font-size: 22px;
+    }
+
+    .banner-description {
+        font-size: 14px;
+    }
+
+    .btcolor {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    /* Hide the decorative image on very small screens to avoid overlap */
+    .banner .banner-img {
+        left: 1px;
+        top: -150px;
+        width: 30px;
+    }
+
+    .banner .profile-pic {
+        max-width: 260px;
+        /* gentle cap; still scales down */
+    }
+}

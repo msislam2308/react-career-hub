@@ -1,0 +1,122 @@
+/* ===== Section Title & Description ===== */
+.section-title {
+    color: #181818;
+    text-align: center;
+    font-size: 35px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.section-description {
+    color: #757575;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+#what-i-do-description {
+    padding: 0 130px;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    /* center + spacing */
+}
+
+/* ===== Container ===== */
+.what-i-do-section {
+    width: 100%;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+/* ===== Skills Grid ===== */
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+/* ===== Skill Card ===== */
+.skill {
+    padding: 30px;
+    border-radius: 8px;
+    background-color: #fff8f3;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.skill:hover {
+    transform: translateY(-5px);
+}
+
+.skill img {
+    display: block;
+    margin: 0 auto 16px;
+    /* ✅ horizontally center + নিচে gap */
+    width: 60px;
+    height: 60px;
+}
+
+.skill-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.skill-description {
+    color: #757575;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ===== Responsive Media Queries ===== */
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+    #what-i-do-description {
+        padding: 0 60px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .section-description {
+        font-size: 16px;
+    }
+}
+
+/* Mobile (≤600px) */
+@media (max-width: 600px) {
+    #what-i-do-description {
+        padding: 0 20px;
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .section-description {
+        font-size: 14px;
+    }
+
+    .skill {
+        padding: 20px;
+    }
+
+    .skill img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .skill-title {
+        font-size: 18px;
+    }
+
+    .skill-description {
+        font-size: 13px;
+    }
+}
